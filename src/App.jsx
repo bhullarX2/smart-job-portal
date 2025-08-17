@@ -1,0 +1,83 @@
+import React from 'react'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import Register from './pages/Register'
+import Login from './pages/Login'
+import ForgotPassword from './pages/ForgotPassword'
+import ResetPassword from './pages/ResetPassword'
+import Home from './pages/Home'
+import AboutUs from './pages/AboutUs'
+import PostAJob from './pages/PostAJob'
+import JobSearch from './components/JobSearch'
+import ContactUs from './pages/ContactUs'
+import Profile from './pages/Profile'
+import SignUp from './pages/SignUp'
+import AddCompany from './pages/AddCompany'
+import Dashboard from './pages/Dashboard'
+import JobRecommendations from './pages/JobRecommendations'
+import Layout from './components/Layout'
+import ProtectedRoute from './components/ProtectedRoute'
+
+function App() {
+  const router = createBrowserRouter([
+    { 
+      path: '/', 
+      element: <Layout><Home/></Layout> 
+    },
+    { 
+      path: '/register', 
+      element: <Layout showNavbar={false} showFooter={false}><Register/></Layout> 
+    },
+    { 
+      path: '/login', 
+      element: <Layout showNavbar={false} showFooter={false}><Login/></Layout> 
+    },
+    { 
+      path: '/forgot-password', 
+      element: <Layout showNavbar={false} showFooter={false}><ForgotPassword/></Layout> 
+    },
+    { 
+      path: '/reset-password', 
+      element: <Layout showNavbar={false} showFooter={false}><ResetPassword/></Layout> 
+    },
+    { 
+      path: '/signup', 
+      element: <Layout showNavbar={false} showFooter={false}><SignUp/></Layout> 
+    },
+    { 
+      path: '/dashboard', 
+      element: <ProtectedRoute><Layout><Dashboard/></Layout></ProtectedRoute> 
+    },
+    { 
+      path: '/post-job', 
+      element: <ProtectedRoute requiredRole="employer"><Layout><PostAJob/></Layout></ProtectedRoute> 
+    },
+    { 
+      path: '/find-job', 
+      element: <ProtectedRoute><Layout><JobSearch/></Layout></ProtectedRoute> 
+    },
+    { 
+      path: '/contact', 
+      element: <Layout><ContactUs/></Layout> 
+    },
+    { 
+      path: '/about', 
+      element: <Layout><AboutUs/></Layout> 
+    },
+    { 
+      path: '/profile', 
+      element: <ProtectedRoute><Layout><Profile/></Layout></ProtectedRoute> 
+    },
+    { 
+      path: '/add-company', 
+      element: <ProtectedRoute requiredRole="employer"><Layout><AddCompany/></Layout></ProtectedRoute> 
+    },
+    { 
+      path: '/job-recommendations', 
+      element: <ProtectedRoute><Layout><JobRecommendations/></Layout></ProtectedRoute> 
+    }
+  ])
+  
+  return <RouterProvider router={router}/>
+}
+
+export default App

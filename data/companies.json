@@ -1,0 +1,50 @@
+[
+  {
+    "id": "test-company-1755338339477",
+    "name": "Test Company Direct",
+    "industry": "Technology",
+    "location": "Karachi, Pakistan",
+    "description": "A test company added directly to file",
+    "website": "https://testcompany.com",
+    "size": "10-50",
+    "founded": "2020",
+    "owner": "test-user-id",
+    "status": "active",
+    "totalJobs": 0,
+    "activeJobs": 0,
+    "createdAt": "2025-08-16T09:58:59.477Z",
+    "updatedAt": "2025-08-16T09:58:59.482Z"
+  },
+  {
+    "id": "test-company-1755338423555",
+    "name": "Test Company Direct",
+    "industry": "Technology",
+    "location": "Karachi, Pakistan",
+    "description": "A test company added directly to file",
+    "website": "https://testcompany.com",
+    "size": "10-50",
+    "founded": "2020",
+    "owner": "test-user-id",
+    "status": "active",
+    "totalJobs": 0,
+    "activeJobs": 0,
+    "createdAt": "2025-08-16T10:00:23.555Z",
+    "updatedAt": "2025-08-16T10:00:23.560Z"
+  },
+  {
+    "id": "test-company-1755338486266",
+    "name": "Test Company with Correct User",
+    "industry": "Technology",
+    "location": "Karachi, Pakistan",
+    "description": "A test company with the correct user ID",
+    "website": "https://testcompany.com",
+    "size": "10-50",
+    "founded": "2020",
+    "owner": "ihaal47hpal4sv1saw2zf",
+    "status": "active",
+    "totalJobs": 0,
+    "activeJobs": 0,
+    "createdAt": "2025-08-16T10:01:26.266Z",
+    "updatedAt": "2025-08-16T10:01:26.268Z"
+  }
+]

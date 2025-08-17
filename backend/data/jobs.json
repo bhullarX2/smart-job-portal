@@ -1,0 +1,307 @@
+[
+  {
+    "id": "mdlg0pjol79zvjgmhi",
+    "title": "Python Developer",
+    "company": "Facebook from Kasur",
+    "location": "Remote",
+    "jobType": "Full-time",
+    "salary": "140K",
+    "experienceLevel": "Entry/Beginner",
+    "description": "We are looking for a Python developer to join our team. You will be responsible for developing and maintaining Python applications.",
+    "requirements": "Python, Django, SQL",
+    "requiredSkills": [
+      "Python",
+      "Django",
+      "SQL",
+      "Git"
+    ],
+    "educationRequirements": "Computer Science",
+    "industry": "Technology",
+    "employer": "mdldtv9mz84lahbyluh",
+    "status": "active",
+    "applications": [
+      {
+        "id": "1754808562459",
+        "applicant": "mdlk00n7rf32z5d9qdj",
+        "applicantProfile": {
+          "fullName": "Haseeb Sajid",
+          "email": "haseebsajid406@gmail.com",
+          "phone": "+923058792127",
+          "location": "Lahore, Pakistan",
+          "bio": "Experienced software developer with expertise in modern web technologies.",
+          "skills": [
+            "React",
+            "JavaScript",
+            "Node.js",
+            "Python",
+            "MongoDB"
+          ],
+          "experience": "Mid Level",
+          "education": "Computer Science",
+          "linkedin": "https://linkedin.com/in/haseebsajid",
+          "github": "https://github.com/haseebsajid",
+          "jobExperience": [
+            {
+              "jobTitle": "Full Stack Developer",
+              "company": "Tech Solutions Pakistan",
+              "duration": "2023-2024",
+              "description": "Developed and maintained web applications using React, Node.js, and MongoDB."
+            },
+            {
+              "jobTitle": "Frontend Developer",
+              "company": "Digital Innovations",
+              "duration": "2022-2023",
+              "description": "Built responsive user interfaces using React and modern CSS frameworks."
+            }
+          ],
+          "educationHistory": "Computer Science",
+          "projects": [
+            {
+              "title": "Smart Job Portal",
+              "technologies": "React, Node.js, MongoDB",
+              "description": "A comprehensive job portal with AI-powered recommendations."
+            },
+            {
+              "title": "E-Commerce Platform",
+              "technologies": "React, Node.js, PostgreSQL",
+              "description": "Full-stack e-commerce solution with payment integration."
+            }
+          ],
+          "certifications": [
+            {
+              "name": "AWS Certified Developer",
+              "issuer": "Amazon Web Services"
+            },
+            {
+              "name": "React Developer Certification",
+              "issuer": "Meta"
+            }
+          ],
+          "achievements": [
+            "Best Developer Award 2024",
+            "Hackathon Winner 2023",
+            "Open Source Contributor"
+          ],
+          "hobbies": []
+        },
+        "coverLetter": "7755",
+        "expectedSalary": "434",
+        "availability": "immediate",
+        "status": "pending",
+        "appliedAt": "2025-08-10T06:49:22.459Z"
+      }
+    ],
+    "views": 0,
+    "createdAt": "2025-07-27T08:54:37.140Z",
+    "updatedAt": "2025-08-10T06:49:22.461Z"
+  },
+  {
+    "id": "4f7gixcuidkmd4op5vag7c",
+    "title": "Accountant ",
+    "company": "UBL Bank",
+    "location": "City Kasur Branch No.2",
+    "jobType": "Full-time",
+    "salary": "35000-45000",
+    "experienceLevel": "Mid Level",
+    "description": "We are waiting for a dedicated and professional person in accounts and finance industry, They have must 2 years of relevant experience. ",
+    "requirements": "Accounts'\nFinance\nExcel\nWord",
+    "employer": "ihaal47hpal4sv1saw2zf",
+    "status": "active",
+    "applications": [
+      {
+        "id": "1753858564434",
+        "applicant": "mdlk00n7rf32z5d9qdj",
+        "coverLetter": "bank",
+        "expectedSalary": "24000",
+        "availability": "immediate",
+        "status": "pending",
+        "appliedAt": "2025-07-30T06:56:04.434Z"
+      }
+    ],
+    "views": 0,
+    "createdAt": "2025-07-29T17:04:50.679Z",
+    "updatedAt": "2025-07-30T06:56:04.436Z"
+  },
+  {
+    "id": "q2r18rm5pqnz1udg3gu2ns",
+    "title": "Manager ",
+    "company": "Bhullar Textile ",
+    "location": "Kasur ",
+    "salary": "350000",
+    "jobType": "Full-time",
+    "description": "Person who is dedicated and responsible with his work.\nThey have minimum 2 years of experience ",
+    "requirements": "Managing\nFaculty \nAdministration ",
+    "experienceLevel": "Not specified",
+    "educationRequirements": "Not specified",
+    "industry": "Technology",
+    "requiredSkills": [
+      "Managing\nFaculty \nAdministration"
+    ],
+    "employer": "ihaal47hpal4sv1saw2zf",
+    "status": "active",
+    "applications": [
+      {
+        "id": "1753809533134",
+        "applicant": "mdlk00n7rf32z5d9qdj",
+        "coverLetter": "Please accept my application ",
+        "expectedSalary": "360000",
+        "availability": "immediate",
+        "status": "hired",
+        "appliedAt": "2025-07-29T17:18:53.134Z",
+        "updatedAt": "2025-07-29T17:31:10.595Z"
+      }
+    ],
+    "views": 0,
+    "createdAt": "2025-07-29T17:16:44.600Z",
+    "updatedAt": "2025-07-29T17:31:10.599Z"
+  },
+  {
+    "id": "8043tr7bobnvp8gpy17f9q",
+    "title": "Data science ",
+    "company": "Game Storm ",
+    "location": "Lahore DHA",
+    "jobType": "Full-time",
+    "salary": "20000-30000",
+    "experienceLevel": "Mid Level",
+    "description": "We want a professional and expert data analysist ",
+    "requirements": "Machine learning, Python, SQL",
+    "employer": "ihaal47hpal4sv1saw2zf",
+    "status": "active",
+    "applications": [
+      {
+        "id": "1753851354448",
+        "applicant": "mdlk00n7rf32z5d9qdj",
+        "coverLetter": "Please accept me ",
+        "expectedSalary": "25000",
+        "availability": "immediate",
+        "status": "rejected",
+        "appliedAt": "2025-07-30T04:55:54.448Z",
+        "updatedAt": "2025-08-16T16:45:25.998Z"
+      }
+    ],
+    "views": 0,
+    "createdAt": "2025-07-30T04:54:42.971Z",
+    "updatedAt": "2025-08-16T16:45:26.002Z"
+  },
+  {
+    "id": "1k6evqq8vqtr8bytaw6rm",
+    "title": "Security Guard ",
+    "company": "HBL ",
+    "location": "Kasur ",
+    "jobType": "Full-time",
+    "salary": "25000",
+    "experienceLevel": "Entry Level",
+    "description": "Secure the bank, 8 to 5, 8 hour job ",
+    "requirements": "Fitness,\nGood Height\nRetired from Police, Army",
+    "employer": "ihaal47hpal4sv1saw2zf",
+    "status": "active",
+    "applications": [
+      {
+        "id": "1753852297031",
+        "applicant": "mdlk00n7rf32z5d9qdj",
+        "coverLetter": "gsjfdsbsd\r\nsvdsfss\r\nfedfsd\r\nfdsf\r\nsdfsd\r\nsdfsd\r\nfsdfsd\r\nfsdf\r\nsdf\r\nsdfsd\r\nfsd\r\nfsdf\r\ndsfs\r\ndf\r\nsd\r\nfds\r\nf",
+        "expectedSalary": "26000",
+        "availability": "flexible",
+        "status": "shortlisted",
+        "appliedAt": "2025-07-30T05:11:37.031Z",
+        "updatedAt": "2025-08-16T09:50:54.995Z"
+      }
+    ],
+    "views": 0,
+    "createdAt": "2025-07-30T05:10:19.575Z",
+    "updatedAt": "2025-08-16T09:50:54.997Z"
+  },
+  {
+    "id": "qyth1kvfkxlcxwmko8d4d",
+    "title": "Media House Intern ",
+    "company": "ARY News ",
+    "location": "Lahore ",
+    "jobType": "Part-time",
+    "salary": "60000-70000",
+    "experienceLevel": "Mid Level",
+    "description": "In this job intern the individual is responsible for the in media house basic works like cleaning, washing, office assistant, file handling etc.\nWe are want to hire a person with extra abilities and strong communication skills. \nThe individual is a must be a graduated from the University and have minimum 2 years of experience.\njbvkjfnbjksfsffd\nfgffdfd\ndffdfd\nf\ndfd\n\n",
+    "requirements": "Office assistant, file handling, office cleaning, management, media house experience",
+    "employer": "ihaal47hpal4sv1saw2zf",
+    "status": "active",
+    "applications": [
+      {
+        "id": "1753862882585",
+        "applicant": "mdlk00n7rf32z5d9qdj",
+        "applicantProfile": {
+          "fullName": "Haseeb Sajid",
+          "email": "haseebsajid406@gmail.com",
+          "phone": "+923058792127",
+          "location": "",
+          "bio": "",
+          "skills": [],
+          "experience": "",
+          "education": "",
+          "linkedin": "",
+          "github": "",
+          "jobExperience": [],
+          "educationHistory": [],
+          "projects": [],
+          "certifications": [],
+          "achievements": [],
+          "hobbies": []
+        },
+        "coverLetter": "yutdydtr",
+        "expectedSalary": "655",
+        "availability": "immediate",
+        "status": "interview_scheduled",
+        "appliedAt": "2025-07-30T08:08:02.585Z",
+        "updatedAt": "2025-08-16T09:49:49.250Z"
+      }
+    ],
+    "views": 0,
+    "createdAt": "2025-07-30T07:29:21.357Z",
+    "updatedAt": "2025-08-16T09:49:49.254Z"
+  },
+  {
+    "id": "test-job-1755341776983",
+    "title": "Test Job for Status Update",
+    "company": "Test Company",
+    "location": "Remote",
+    "jobType": "Full-time",
+    "salary": "50K",
+    "experienceLevel": "Entry Level",
+    "description": "This is a test job for testing status updates.",
+    "requirements": "JavaScript, React",
+    "requiredSkills": [
+      "JavaScript",
+      "React",
+      "Node.js"
+    ],
+    "educationRequirements": "Computer Science",
+    "industry": "Technology",
+    "employer": "test-employer-id",
+    "status": "active",
+    "applications": [
+      {
+        "id": "test-application-1755341776983",
+        "applicant": "test-applicant-id",
+        "applicantProfile": {
+          "fullName": "Test Applicant",
+          "email": "test@example.com",
+          "phone": "+1234567890",
+          "location": "Test City",
+          "bio": "Test applicant bio",
+          "skills": [
+            "JavaScript",
+            "React"
+          ],
+          "experience": "Entry Level",
+          "education": "Computer Science"
+        },
+        "coverLetter": "This is a test cover letter for testing status updates.",
+        "expectedSalary": "45K",
+        "availability": "immediate",
+        "status": "pending",
+        "appliedAt": "2025-08-16T10:56:16.983Z"
+      }
+    ],
+    "views": 0,
+    "createdAt": "2025-08-16T10:56:16.984Z",
+    "updatedAt": "2025-08-16T10:56:16.984Z"
+  }
+]

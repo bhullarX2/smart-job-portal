@@ -1,0 +1,66 @@
+{
+  "name": "smart-job-portal",
+  "version": "1.0.0",
+  "description": "A comprehensive job portal application with React frontend and Node.js backend",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "backend": "cd backend && npm run dev",
+    "backend:start": "cd backend && npm start",
+    "install:all": "npm install && cd backend && npm install",
+    "test": "node scripts/test_backend_status.js",
+    "test:auth": "node scripts/test_authentication_fix.js",
+    "test:jobs": "node scripts/test_job_posting_fix.js",
+    "test:email": "node scripts/test_email_config.js"
+  },
+  "keywords": [
+    "job-portal",
+    "react",
+    "nodejs",
+    "express",
+    "sqlite",
+    "authentication",
+    "email-notifications",
+    "cv-builder"
+  ],
+  "author": "Your Name",
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "axios": "^1.11.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^3.0.1",
+    "jspdf-autotable": "^5.0.2",
+    "multer": "^2.0.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.7.1",
+    "tailwindcss": "^4.1.11"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.1",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "eslint": "^9.30.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.3.0",
+    "vite": "^7.0.4"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/smart-job-portal.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/smart-job-portal/issues"
+  },
+  "homepage": "https://github.com/yourusername/smart-job-portal#readme"
+}

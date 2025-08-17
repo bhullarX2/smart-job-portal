@@ -1,0 +1,34 @@
+[
+  {
+    "id": "dpv1yoa3g2hzvcfls3wsza",
+    "userId": "mdlk00n7rf32z5d9qdj",
+    "type": "job_application",
+    "title": "Job Application Submitted",
+    "description": "You applied for \"Haseeb\" at JJ",
+    "jobId": "oep70aeidil2hk97ciyzr",
+    "applicationId": "1755338859456",
+    "jobTitle": "Haseeb",
+    "companyName": "JJ",
+    "icon": "📝",
+    "priority": "low",
+    "createdAt": "2025-08-16T10:07:39.470Z",
+    "read": true,
+    "readAt": "2025-08-16T16:41:01.753Z"
+  },
+  {
+    "id": "v4uiqvz3mo8eby11xeivf",
+    "userId": "mdlk00n7rf32z5d9qdj",
+    "type": "job_application",
+    "title": "Job Application Submitted",
+    "description": "You applied for \"ff\" at ff",
+    "jobId": "dvikv4e3jnke3dpd2po4wh",
+    "applicationId": "1755341901202",
+    "jobTitle": "ff",
+    "companyName": "ff",
+    "icon": "📝",
+    "priority": "low",
+    "createdAt": "2025-08-16T10:58:21.229Z",
+    "read": true,
+    "readAt": "2025-08-16T16:40:52.806Z"
+  }
+]
