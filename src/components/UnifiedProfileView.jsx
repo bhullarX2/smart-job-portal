@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import CVBuilder from './CVBuilder';
+import EmployerProfileManager from './EmployerProfileManager';
 
 const UnifiedProfileView = ({ user, onProfileUpdated }) => {
   const [showCVBuilder, setShowCVBuilder] = useState(false);
@@ -69,11 +70,18 @@ const UnifiedProfileView = ({ user, onProfileUpdated }) => {
   // If CV Builder is active, show it
   if (showCVBuilder) {
     return (
-      <CVBuilder 
-        user={user} 
-        onProfileUpdated={handleProfileUpdated}
-        onBack={handleBackToProfile}
-      />
+      user?.role === 'employer' ? (
+        <EmployerProfileManager 
+          user={user} 
+          onProfileUpdated={handleProfileUpdated}
+        />
+      ) : (
+        <CVBuilder 
+          user={user} 
+          onProfileUpdated={handleProfileUpdated}
+          onBack={handleBackToProfile}
+        />
+      )
     );
   }
 
@@ -99,7 +107,7 @@ const UnifiedProfileView = ({ user, onProfileUpdated }) => {
                 className="bg-white text-blue-600 px-6 py-3 rounded-lg hover:bg-gray-100 transition duration-200 font-semibold flex items-center space-x-2"
               >
                 <span>✏️</span>
-                <span>Edit Profile (Build CV)</span>
+                <span>{user?.role === 'employer' ? 'Manage Company Profile' : 'Edit Profile (Build CV)'}</span>
               </button>
             </div>
           </div>

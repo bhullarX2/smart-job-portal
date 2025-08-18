@@ -10,6 +10,7 @@ import jobRoutes from './routes/jobRoutes.js';
 import companyRoutes from './routes/companyRoutes.js';
 import recommendationRoutes from './routes/recommendations.js';
 import activityRoutes from './routes/activityRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
 
 
 dotenv.config();
@@ -115,6 +116,7 @@ app.get('/', (req, res) => {
       companies: '/api/v1/companies',
       recommendations: '/api/v1/recommendations',
       activities: '/api/v1/activities',
+      admin: '/api/v1/admin',
       health: '/api/v1/health',
       testEmailConfig: '/api/v1/test-email-config',
       testEmail: '/api/v1/test-email'
@@ -128,6 +130,7 @@ app.use('/api/v1/jobs', jobRoutes);
 app.use('/api/v1/companies', companyRoutes);
 app.use('/api/v1/recommendations', recommendationRoutes);
 app.use('/api/v1/activities', activityRoutes);
+app.use('/api/v1/admin', adminRoutes);
 
 
 // 404 handler

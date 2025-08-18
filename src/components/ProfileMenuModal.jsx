@@ -136,7 +136,7 @@ const ProfileMenuModal = ({ isOpen, onClose, user }) => {
               className="w-full px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors duration-200 font-medium flex items-center justify-center space-x-2"
             >
               <span className="text-white">✏️</span>
-              <span>Edit Profile (Build CV)</span>
+              <span>{user?.role === 'employer' ? 'Manage Company Profile' : 'Edit Profile (Build CV)'}</span>
             </button>
             <button 
               onClick={handleLogout} 

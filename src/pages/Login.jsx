@@ -73,22 +73,25 @@ const Login = () => {
 
       if (response.data.success) {
         setMessage('✅ Login successful! Redirecting to dashboard...');
-        
+
         // Store token and user data
         localStorage.setItem('token', response.data.data.token);
         localStorage.setItem('user', JSON.stringify(response.data.data.user));
-        
+
         // Also store in sessionStorage for consistency
         sessionStorage.setItem('user', JSON.stringify(response.data.data.user));
 
-        // Redirect to dashboard immediately
-        console.log('Login successful, redirecting to dashboard...');
-        
+        // Role-based redirect: admin → /admin, others → /dashboard
+        const userRole = response.data.data.user?.role;
+        const targetPath = userRole === 'admin' ? '/admin' : '/dashboard';
+
+        console.log('Login successful, redirecting to:', targetPath);
+
         try {
-          navigate('/dashboard');
+          navigate(targetPath);
         } catch (error) {
           console.error('React Router navigate failed, using window.location:', error);
-          window.location.href = '/dashboard';
+          window.location.href = targetPath;
         }
       } else {
         setMessage(response.data.message || '❌ Login failed. Please check your credentials.');

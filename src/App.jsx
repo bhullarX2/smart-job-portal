@@ -14,6 +14,11 @@ import SignUp from './pages/SignUp'
 import AddCompany from './pages/AddCompany'
 import Dashboard from './pages/Dashboard'
 import JobRecommendations from './pages/JobRecommendations'
+import AdminDashboard from './pages/admin/Dashboard'
+import UserManagement from './components/admin/UserManagement'
+import JobManagement from './components/admin/JobManagement'
+import ApplicationManagement from './components/admin/ApplicationManagement'
+import CompanyManagement from './components/admin/CompanyManagement'
 import Layout from './components/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
 
@@ -74,6 +79,26 @@ function App() {
     { 
       path: '/job-recommendations', 
       element: <ProtectedRoute><Layout><JobRecommendations/></Layout></ProtectedRoute> 
+    },
+    { 
+      path: '/admin', 
+      element: <ProtectedRoute requiredRole="admin"><Layout showNavbar={false} showFooter={false}><AdminDashboard/></Layout></ProtectedRoute> 
+    },
+    { 
+      path: '/admin/users', 
+      element: <ProtectedRoute requiredRole="admin"><Layout showNavbar={false} showFooter={false}><UserManagement/></Layout></ProtectedRoute> 
+    },
+    { 
+      path: '/admin/jobs', 
+      element: <ProtectedRoute requiredRole="admin"><Layout showNavbar={false} showFooter={false}><JobManagement/></Layout></ProtectedRoute> 
+    },
+    { 
+      path: '/admin/applications', 
+      element: <ProtectedRoute requiredRole="admin"><Layout showNavbar={false} showFooter={false}><ApplicationManagement/></Layout></ProtectedRoute> 
+    },
+    { 
+      path: '/admin/companies', 
+      element: <ProtectedRoute requiredRole="admin"><Layout showNavbar={false} showFooter={false}><CompanyManagement/></Layout></ProtectedRoute> 
     }
   ])
   

@@ -28,6 +28,17 @@ const CVBuilder = ({ user, onProfileUpdated }) => {
     volunteerWork: user?.volunteerWork || []
   });
 
+  // Normalize any value into a printable string for jsPDF
+  const toText = (value) => {
+    if (value === null || value === undefined) return '';
+    if (typeof value === 'string') return value;
+    if (Array.isArray(value)) return value.map(v => toText(v)).join(', ');
+    if (typeof value === 'object') {
+      return value.name || value.title || value.label || JSON.stringify(value);
+    }
+    return String(value);
+  };
+
   // Update cvData when user prop changes
   useEffect(() => {
     if (user) {
@@ -1077,7 +1088,9 @@ const CVBuilder = ({ user, onProfileUpdated }) => {
     
     const languages = cvData.languages.map(lang => {
       if (typeof lang === 'string') return lang;
-      return lang.language + (lang.proficiency ? ` (${lang.proficiency})` : '');
+      const name = lang.language || lang.name || '';
+      const level = lang.proficiency || lang.level || '';
+      return level ? `${name} (${level})` : name;
     });
     
     // Create a modern languages grid
@@ -1388,9 +1401,10 @@ const CVBuilder = ({ user, onProfileUpdated }) => {
       // Use fixed spacing between contact items
       let currentX = margin;
       contactInfo.forEach((info, index) => {
-        pdf.text(info, currentX, yPosition);
+        const text = toText(info);
+        pdf.text(text, currentX, yPosition);
         // Add smaller fixed spacing between items
-        currentX += pdf.getTextWidth(info) + 15; // 15mm spacing between items
+        currentX += pdf.getTextWidth(text) + 15; // 15mm spacing between items
       });
       yPosition += 15;
       
@@ -1412,20 +1426,20 @@ const CVBuilder = ({ user, onProfileUpdated }) => {
           pdf.setFontSize(13);
           pdf.setFont(undefined, 'bold');
           pdf.setTextColor(44, 62, 80);
-          pdf.text(exp.title || 'Job Title', margin, yPosition);
+          pdf.text(toText(exp.title || 'Job Title'), margin, yPosition);
           
           const dateText = exp.duration || 'Duration';
           const dateWidth = pdf.getTextWidth(dateText);
           pdf.setFont(undefined, 'normal');
           pdf.setTextColor(102, 102, 102);
-          pdf.text(dateText, margin + contentWidth - dateWidth, yPosition);
+          pdf.text(toText(dateText), margin + contentWidth - dateWidth, yPosition);
           yPosition += 5;
           
           // Company
           pdf.setFontSize(11);
           pdf.setTextColor(102, 102, 102);
           pdf.setFont(undefined, 'italic');
-          pdf.text(`${exp.company || 'Company'}, ${exp.location || 'Location'}`, margin, yPosition);
+          pdf.text(`${toText(exp.company || 'Company')}, ${toText(exp.location || 'Location')}`, margin, yPosition);
           yPosition += 8;
           
           // Description
@@ -1436,7 +1450,7 @@ const CVBuilder = ({ user, onProfileUpdated }) => {
             descriptionLines.forEach(line => {
               if (line.trim()) {
                 checkNewPage(5);
-                pdf.text(`• ${line.trim()}`, margin + 5, yPosition);
+                pdf.text(`• ${toText(line).trim()}`, margin + 5, yPosition);
                 yPosition += 4;
               }
             });
@@ -1456,20 +1470,20 @@ const CVBuilder = ({ user, onProfileUpdated }) => {
           pdf.setFontSize(13);
           pdf.setFont(undefined, 'bold');
           pdf.setTextColor(44, 62, 80);
-          pdf.text(edu.degree || 'Degree', margin, yPosition);
+          pdf.text(toText(edu.degree || 'Degree'), margin, yPosition);
           
           const yearText = edu.year || 'Year';
           const yearWidth = pdf.getTextWidth(yearText);
           pdf.setFont(undefined, 'normal');
           pdf.setTextColor(102, 102, 102);
-          pdf.text(yearText, margin + contentWidth - yearWidth, yPosition);
+          pdf.text(toText(yearText), margin + contentWidth - yearWidth, yPosition);
           yPosition += 5;
           
           // Institution
           pdf.setFontSize(11);
           pdf.setTextColor(102, 102, 102);
           pdf.setFont(undefined, 'italic');
-          pdf.text(`${edu.institution || 'Institution'}, ${edu.location || 'Location'}`, margin, yPosition);
+          pdf.text(`${toText(edu.institution || 'Institution')}, ${toText(edu.location || 'Location')}`, margin, yPosition);
           yPosition += 8;
           
           // Description
@@ -1495,7 +1509,7 @@ const CVBuilder = ({ user, onProfileUpdated }) => {
           
           pdf.setFontSize(11);
           pdf.setTextColor(51, 51, 51);
-          pdf.text(skillName, margin, yPosition);
+          pdf.text(toText(skillName), margin, yPosition);
           
           // Align skill dots to the right
           addSkillDots(skillLevel, margin + contentWidth - 25, yPosition - 2);
@@ -1510,12 +1524,12 @@ const CVBuilder = ({ user, onProfileUpdated }) => {
         cvData.languages.forEach(lang => {
           checkNewPage(15);
           
-          const langName = lang.name || lang;
-          const langLevel = lang.level || 'Intermediate';
+          const langName = (lang && (lang.language || lang.name)) || lang;
+          const langLevel = (lang && (lang.proficiency || lang.level)) || 'Intermediate';
           
           pdf.setFontSize(11);
           pdf.setTextColor(51, 51, 51);
-          pdf.text(langName, margin, yPosition);
+          pdf.text(toText(langName), margin, yPosition);
           
           // Align language dots to the right
           addLanguageDots(langLevel, margin + contentWidth - 25, yPosition - 2);
@@ -1524,7 +1538,7 @@ const CVBuilder = ({ user, onProfileUpdated }) => {
           if (lang.certification) {
             pdf.setFontSize(9);
             pdf.setTextColor(102, 102, 102);
-            pdf.text(lang.certification, margin + contentWidth - 25, yPosition);
+            pdf.text(toText(lang.certification), margin + contentWidth - 25, yPosition);
           }
           yPosition += 8;
         });
@@ -1541,20 +1555,20 @@ const CVBuilder = ({ user, onProfileUpdated }) => {
           pdf.setFontSize(13);
           pdf.setFont(undefined, 'bold');
           pdf.setTextColor(44, 62, 80);
-          pdf.text(cert.name || 'Certification', margin, yPosition);
+          pdf.text(toText(cert.name || 'Certification'), margin, yPosition);
           
           const dateText = cert.date || 'Date';
           const dateWidth = pdf.getTextWidth(dateText);
           pdf.setFont(undefined, 'normal');
           pdf.setTextColor(102, 102, 102);
-          pdf.text(dateText, margin + contentWidth - dateWidth, yPosition);
+          pdf.text(toText(dateText), margin + contentWidth - dateWidth, yPosition);
           yPosition += 5;
           
           // Issuer
           pdf.setFontSize(11);
           pdf.setTextColor(102, 102, 102);
           pdf.setFont(undefined, 'italic');
-          pdf.text(cert.issuer || 'Issuer', margin, yPosition);
+          pdf.text(toText(cert.issuer || 'Issuer'), margin, yPosition);
           yPosition += 8;
           
           // Description
@@ -1579,7 +1593,7 @@ const CVBuilder = ({ user, onProfileUpdated }) => {
           pdf.setFontSize(13);
           pdf.setFont(undefined, 'bold');
           pdf.setTextColor(44, 62, 80);
-          pdf.text(project.name || 'Project', margin, yPosition);
+          pdf.text(toText(project.name || 'Project'), margin, yPosition);
           yPosition += 5;
           
           // Description
@@ -1595,7 +1609,7 @@ const CVBuilder = ({ user, onProfileUpdated }) => {
             pdf.setFontSize(10);
             pdf.setTextColor(102, 102, 102);
             pdf.setFont(undefined, 'italic');
-            pdf.text(`Technologies: ${project.technologies}`, margin, yPosition);
+            pdf.text(`Technologies: ${toText(project.technologies)}`, margin, yPosition);
             yPosition += 5;
           }
           yPosition += 5;
@@ -1613,20 +1627,20 @@ const CVBuilder = ({ user, onProfileUpdated }) => {
           pdf.setFontSize(13);
           pdf.setFont(undefined, 'bold');
           pdf.setTextColor(44, 62, 80);
-          pdf.text(vol.title || 'Volunteer Position', margin, yPosition);
+          pdf.text(toText(vol.title || 'Volunteer Position'), margin, yPosition);
           
           const durationText = vol.duration || 'Duration';
           const durationWidth = pdf.getTextWidth(durationText);
           pdf.setFont(undefined, 'normal');
           pdf.setTextColor(102, 102, 102);
-          pdf.text(durationText, margin + contentWidth - durationWidth, yPosition);
+          pdf.text(toText(durationText), margin + contentWidth - durationWidth, yPosition);
           yPosition += 5;
           
           // Organization
           pdf.setFontSize(11);
           pdf.setTextColor(102, 102, 102);
           pdf.setFont(undefined, 'italic');
-          pdf.text(vol.organization || 'Organization', margin, yPosition);
+          pdf.text(toText(vol.organization || 'Organization'), margin, yPosition);
           yPosition += 8;
           
           // Description
@@ -2007,15 +2021,36 @@ const CVBuilder = ({ user, onProfileUpdated }) => {
             <span class="section-icon"></span>
             <h2 class="section-title">Languages</h2>
           </div>
-          ${languages.map(lang => `
-            <div class="language-item">
-              <span class="language-name">${lang.name || lang}</span>
-              <div class="language-level">
-                <div class="language-bar">
-                  ${getLanguageDots(lang.level || 'Intermediate')}
+          ${languages.map(lang => {
+            const name = (lang && (lang.language || lang.name)) || String(lang);
+            const level = (lang && (lang.proficiency || lang.level)) || 'Intermediate';
+            const cert = lang && lang.certification ? `<span class=\"certification\">${lang.certification}</span>` : '';
+            return `
+            <div class=\"language-item\">
+              <span class=\"language-name\">${name}</span>
+              <div class=\"language-level\">
+                <div class=\"language-bar\">
+                  ${getLanguageDots(level)}
                 </div>
-                ${lang.certification ? `<span class="certification">${lang.certification}</span>` : ''}
+                ${cert}
               </div>
+            </div>`;
+          }).join('')}
+        </div>
+        ` : ''}
+
+        ${hobbies && hobbies.length > 0 ? `
+        <div class="section">
+          <div class="section-header">
+            <span class="section-icon"></span>
+            <h2 class="section-title">Hobbies & Interests</h2>
+          </div>
+          ${hobbies.map(hobby => `
+            <div class="experience-item">
+              <div class="experience-header">
+                <h3 class="job-title">${hobby.name || hobby}</h3>
+              </div>
+              ${hobby.description ? `<p class="achievement-text">${hobby.description}</p>` : ''}
             </div>
           `).join('')}
         </div>

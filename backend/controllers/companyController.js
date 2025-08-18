@@ -157,7 +157,7 @@ const getCompanyById = async (req, res) => {
 // Update Company
 const updateCompany = async (req, res) => {
   try {
-    const company = await CompanyDB.getById(req.params.id);
+    const company = await CompanyDB.findById(req.params.id);
 
     if (!company) {
       return res.status(404).json({
@@ -196,7 +196,7 @@ const updateCompany = async (req, res) => {
 // Delete Company
 const deleteCompany = async (req, res) => {
   try {
-    const company = await CompanyDB.getById(req.params.id);
+    const company = await CompanyDB.findById(req.params.id);
 
     if (!company) {
       return res.status(404).json({

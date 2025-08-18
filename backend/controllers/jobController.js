@@ -14,15 +14,54 @@ const createJob = async (req, res) => {
       updatedAt: new Date().toISOString()
     };
 
-    const job = await JobDB.create(jobData);
+    // Handle company creation/lookup
+    let companyId = jobData.company;
+    if (jobData.company && typeof jobData.company === 'string') {
+      // Check if company exists by name
+      const companies = await CompanyDB.getAll();
+      let existingCompany = companies.find(c => c.name.toLowerCase() === jobData.company.toLowerCase());
+      
+      if (!existingCompany) {
+        // Create new company if it doesn't exist
+        const newCompanyData = {
+          name: jobData.company,
+          industry: jobData.industry || 'Technology',
+          location: jobData.location || '',
+          website: '',
+          description: `Company created automatically when job "${jobData.title}" was posted`,
+          size: 'medium',
+          owner: req.user.id,
+          status: 'active',
+          totalJobs: 0,
+          activeJobs: 0,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+        
+        const newCompany = await CompanyDB.create(newCompanyData);
+        companyId = newCompany.id;
+        console.log(`✅ Created new company: ${newCompany.name} (ID: ${newCompany.id})`);
+      } else {
+        companyId = existingCompany.id;
+        console.log(`✅ Found existing company: ${existingCompany.name} (ID: ${existingCompany.id})`);
+      }
+    }
+
+    // Update job data with company ID
+    const updatedJobData = {
+      ...jobData,
+      company: companyId
+    };
+
+    const job = await JobDB.create(updatedJobData);
 
     // Update company job counts if company exists
-    if (jobData.company) {
-      const company = await CompanyDB.findById(jobData.company);
+    if (companyId) {
+      const company = await CompanyDB.findById(companyId);
       if (company) {
         company.totalJobs = (company.totalJobs || 0) + 1;
         company.activeJobs = (company.activeJobs || 0) + 1;
-        await CompanyDB.update(jobData.company, company);
+        await CompanyDB.update(companyId, company);
       }
     }
 

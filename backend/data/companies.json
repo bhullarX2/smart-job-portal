@@ -1,1 +1,33 @@
-[]
+[
+  {
+    "id": "m4wx7zgtfs80h67cdad9l6t",
+    "name": "Test Tech Company",
+    "industry": "Technology",
+    "location": "San Francisco, CA",
+    "website": "https://testtech.com",
+    "description": "A test technology company",
+    "size": "medium",
+    "owner": "admin_1755430708318",
+    "status": "active",
+    "totalJobs": 0,
+    "activeJobs": 0,
+    "createdAt": "2025-08-18T07:24:29.786Z",
+    "updatedAt": "2025-08-18T07:24:29.786Z"
+  },
+  {
+    "id": "n585osqidxiv3f4t6cvgql",
+    "name": "Meta ",
+    "industry": "Technology",
+    "location": "Karachi",
+    "website": "",
+    "description": "Company created automatically when job \"Facebook Ads manger \" was posted",
+    "size": "1000+",
+    "owner": "xy1ocnzq3esw9wdydlt5ia",
+    "status": "active",
+    "totalJobs": 1,
+    "activeJobs": 1,
+    "createdAt": "2025-08-18T08:29:20.027Z",
+    "updatedAt": "2025-08-18T08:30:16.231Z",
+    "founded": "1990"
+  }
+]
